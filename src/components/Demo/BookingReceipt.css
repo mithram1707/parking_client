@@ -1,0 +1,305 @@
+.receipt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.receipt-modal {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 450px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 2px solid #f0f0f0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 20px 20px 0 0;
+}
+
+.receipt-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.receipt-content {
+  padding: 25px;
+}
+
+.receipt-paper {
+  background: #fafafa;
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+  padding: 25px;
+  font-family: 'Courier New', monospace;
+  position: relative;
+}
+
+.receipt-paper::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 20px;
+  right: 20px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 8px,
+    #ddd 8px,
+    #ddd 12px
+  );
+}
+
+.receipt-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.receipt-title h3 {
+  margin: 0 0 5px 0;
+  font-size: 20px;
+  color: #333;
+  font-weight: bold;
+}
+
+.receipt-title p {
+  margin: 0;
+  color: #666;
+  font-size: 12px;
+}
+
+.receipt-divider {
+  text-align: center;
+  color: #666;
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.receipt-details {
+  margin: 20px 0;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.label {
+  color: #666;
+  font-weight: normal;
+}
+
+.value {
+  color: #333;
+  font-weight: bold;
+}
+
+.value.highlight {
+  background: #667eea;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.value.amount {
+  color: #27ae60;
+  font-size: 16px;
+}
+
+.value.status {
+  color: #e74c3c;
+  text-transform: uppercase;
+}
+
+.receipt-footer {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.receipt-footer p {
+  margin: 5px 0;
+  color: #666;
+  font-size: 12px;
+}
+
+.slot-highlight {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+  display: inline-block;
+}
+
+.qr-placeholder {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.qr-code {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #666;
+  background: white;
+}
+
+.receipt-actions {
+  padding: 20px 25px;
+  display: flex;
+  gap: 10px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.print-btn {
+  background: #3498db;
+  color: white;
+}
+
+.print-btn:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+.print-btn:disabled {
+  background: #bdc3c7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.download-btn {
+  background: #27ae60;
+  color: white;
+}
+
+.download-btn:hover {
+  background: #229954;
+  transform: translateY(-2px);
+}
+
+.close-btn-secondary {
+  background: #e74c3c;
+  color: white;
+}
+
+.close-btn-secondary:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .receipt-modal {
+    margin: 10px;
+    max-width: none;
+  }
+  
+  .receipt-actions {
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    margin-bottom: 8px;
+  }
+}
+
+@media print {
+  .receipt-overlay {
+    position: static;
+    background: none;
+  }
+  
+  .receipt-modal {
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    width: 100%;
+  }
+  
+  .receipt-header,
+  .receipt-actions {
+    display: none;
+  }
+  
+  .receipt-paper {
+    border: none;
+    background: white;
+  }
+}
